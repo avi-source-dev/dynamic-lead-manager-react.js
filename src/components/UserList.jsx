@@ -1,14 +1,15 @@
 
 import React from 'react'
 
-function UserList({users}) {
-    
+function UserList({users , search}) {
+      const filterUser = users.filter((user)=>
+    user.name.toLowerCase().includes(search.toLowerCase()))
    
   return (
     <div>
-        <h1>User List</h1>
+        <h4>User List:--</h4>
          {
-          users.map((item,index)=>(
+          filterUser.map((item,index)=>(
             <div key={index}>
             <h1>{item.name}</h1>
             <p>{item.num}</p>

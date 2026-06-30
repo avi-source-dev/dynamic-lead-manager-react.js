@@ -3,6 +3,7 @@ import { useState } from 'react'
 import AddUserForm from './components/AddUserForm'
 import UserList from './components/UserList'
 import Header from './components/Header'
+import SearchBox from './components/SearchBox'
 
 function App() {
       const[addUser, setAddUser] = useState([
@@ -13,6 +14,7 @@ function App() {
             name:"dheeraj" , num:9460004210
         }
 ])
+const[search, setSearch]= useState("")
 
  function newaddHandler(name,num){
         const user ={
@@ -25,9 +27,10 @@ function App() {
 
   return (
     <div>
+      <SearchBox search={search} setSearch={setSearch }/>
       <Header totalUser ={addUser}/>
       <AddUserForm frist ={newaddHandler}/>
-      <UserList users ={addUser}/>
+      <UserList users ={addUser} search={search}/>
    
     </div>
   )
