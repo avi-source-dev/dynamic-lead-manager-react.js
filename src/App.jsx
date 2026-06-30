@@ -30,7 +30,7 @@ const[search, setSearch]= useState("")
       <SearchBox search={search} setSearch={setSearch }/>
       <Header totalUser ={addUser}/>
       <AddUserForm frist ={newaddHandler}/>
-      <UserList users ={addUser} search={search}/>
+      <UserList users ={addUser} search={search} setAddUser={setAddUser}/>
    
     </div>
   )
