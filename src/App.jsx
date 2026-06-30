@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 import AddUserForm from './components/AddUserForm'
 import UserList from './components/UserList'
+import Header from './components/Header'
 
 function App() {
       const[addUser, setAddUser] = useState([
@@ -24,8 +25,10 @@ function App() {
 
   return (
     <div>
+      <Header totalUser ={addUser}/>
       <AddUserForm frist ={newaddHandler}/>
       <UserList users ={addUser}/>
+   
     </div>
   )
 }
